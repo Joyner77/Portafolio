@@ -211,7 +211,7 @@ export const PROFILE = {
       id: 'github',
       label: 'GitHub',
       handle: 'github.com/Joyner77',
-      url: 'https://github.com/',
+      url: 'https://github.com/Joyner77',
     },
     {
       id: 'linkedin',
