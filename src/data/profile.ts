@@ -32,16 +32,12 @@ export interface SocialLink {
   url: string;
 }
 
-/**
- * EDITAR AQUÍ: Configura tu información personal, experiencia, stack y enlaces.
- * Todo el portafolio lee sus datos desde este archivo y desde `src/content/projects/`.
- */
 export const PROFILE = {
   // Identidad básica
   name: 'Joyner Castellanos',
-  monogram: 'JC',
+  monogram: 'DEV',
   handle: '@joyner77',
-  email: 'hola@tudominio.com',
+  email: 'joyner1402.dev@gmail.com',
   cvUrl: '', // Ejemplo: '/cv.pdf' (coloca el archivo en public/cv.pdf y se mostrará el botón)
 
   // Hero principal
