@@ -1,0 +1,163 @@
+---
+import { render, type CollectionEntry } from 'astro:content';
+import Layout from '../layouts/Layout.astro';
+import Navbar from './Navbar.astro';
+import Footer from './Footer.astro';
+import { getHomeUrl, getOtherLocale, getProjectUrl, useTranslations, type Locale } from '../i18n/ui';
+
+interface Props {
+  lang: Locale;
+  project: CollectionEntry<'projects'>;
+  hasTranslation: boolean;
+}
+
+const { lang, project, hasTranslation } = Astro.props;
+const t = useTranslations(lang);
+const otherLang = getOtherLocale(lang);
+const switchUrl = hasTranslation
+  ? getProjectUrl(otherLang, project.data.projectSlug)
+  : getHomeUrl(otherLang);
+
+const { Content } = await render(project);
+const projectsSectionUrl = `${getHomeUrl(lang)}#projects`;
+---
+
+<Layout
+  lang={lang}
+  title={project.data.title}
+  description={project.data.summary}
+  switchUrl={switchUrl}
+>
+  <Navbar lang={lang} isHome={false} switchUrl={switchUrl} />
+
+  <main id="main-content" class="flex-1 py-14 sm:py-20">
+    <article class="mx-auto max-w-3xl px-6">
+      <a
+        href={projectsSectionUrl}
+        class="mb-8 inline-flex items-center gap-2 font-mono text-xs text-zinc-400 transition-colors hover:text-emerald-400"
+      >
+        <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M19 12H5m6 6-6-6 6-6" />
+        </svg>
+        <span>{t.projects.backToProjects}</span>
+      </a>
+
+      <header class="border-b border-white/[0.08] pb-8">
+        <div class="mb-4 flex flex-wrap items-center gap-3 font-mono text-xs text-zinc-400">
+          <span class="inline-flex items-center gap-2 rounded-full border border-emerald-500/20 bg-emerald-500/10 px-3 py-1 text-emerald-300">
+            <span class="h-1.5 w-1.5 rounded-full bg-emerald-400"></span>
+            {t.projects.statusLabels[project.data.status]}
+          </span>
+          <span>•</span>
+          <span>{project.data.year}</span>
+          {project.data.metrics && (
+            <>
+              <span>•</span>
+              <span class="text-emerald-400">{project.data.metrics}</span>
+            </>
+          )}
+        </div>
+
+        <h1 class="text-3xl font-semibold tracking-tight text-zinc-50 sm:text-4xl">
+          {project.data.title}
+        </h1>
+
+        <p class="mt-4 text-base leading-relaxed text-zinc-400 sm:text-lg">
+          {project.data.summary}
+        </p>
+
+        <div class="mt-6 flex flex-wrap items-center justify-between gap-4">
+          <ul class="flex flex-wrap gap-1.5">
+            {project.data.stack.map((tech) => (
+              <li class="rounded-md border border-white/[0.08] bg-zinc-900/70 px-2.5 py-1 font-mono text-xs text-zinc-200">
+                {tech}
+              </li>
+            ))}
+          </ul>
+
+          <div class="flex items-center gap-3">
+            {project.data.repoUrl && (
+              <a
+                href={project.data.repoUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center gap-1.5 rounded-lg border border-white/10 bg-zinc-900/70 px-3.5 py-2 font-mono text-xs text-zinc-200 transition-colors hover:border-white/20 hover:text-white"
+              >
+                <span>{t.projects.sourceCode}</span>
+                <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M7 17 17 7M7 7h10v10" />
+                </svg>
+              </a>
+            )}
+            {project.data.demoUrl && (
+              <a
+                href={project.data.demoUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center gap-1.5 rounded-lg bg-emerald-400 px-3.5 py-2 font-mono text-xs font-semibold text-zinc-950 transition-colors hover:bg-emerald-300"
+              >
+                <span>{t.projects.liveDemo}</span>
+                <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M7 17 17 7M7 7h10v10" />
+                </svg>
+              </a>
+            )}
+          </div>
+        </div>
+      </header>
+
+      <div class="project-prose mt-10 space-y-5 text-base leading-relaxed text-zinc-300">
+        <Content />
+      </div>
+    </article>
+  </main>
+
+  <Footer lang={lang} switchUrl={switchUrl} />
+</Layout>
+
+<style is:global>
+  .project-prose h2 {
+    margin-top: 2rem;
+    margin-bottom: 0.75rem;
+    font-size: 1.25rem;
+    font-weight: 600;
+    letter-spacing: -0.015em;
+    color: #fafafa;
+  }
+
+  .project-prose h3 {
+    margin-top: 1.5rem;
+    margin-bottom: 0.5rem;
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: #e4e4e7;
+  }
+
+  .project-prose p {
+    color: #a1a1aa;
+    line-height: 1.75;
+  }
+
+  .project-prose ul {
+    list-style-type: disc;
+    padding-left: 1.25rem;
+    color: #a1a1aa;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .project-prose li strong {
+    color: #e4e4e7;
+    font-weight: 600;
+  }
+
+  .project-prose code {
+    border-radius: 0.25rem;
+    background-color: rgba(255, 255, 255, 0.06);
+    padding: 0.15rem 0.4rem;
+    font-family: var(--font-mono);
+    font-size: 0.85em;
+    color: #34d399;
+  }
+</style>

@@ -1,23 +1,78 @@
-<!doctype html>
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<meta name="viewport" content="width=device-width" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro Basics</title>
-	</head>
-	<body>
-		<slot />
-	</body>
-</html>
+---
+import '../styles/global.css';
+import { PROFILE } from '../data/profile';
+import { getOtherLocale, useTranslations, type Locale } from '../i18n/ui';
 
-<style>
-	html,
-	body {
-		margin: 0;
-		width: 100%;
-		height: 100%;
-	}
-</style>
+interface Props {
+  lang: Locale;
+  title?: string;
+  description?: string;
+  switchUrl?: string;
+}
+
+const { lang, title, description, switchUrl } = Astro.props;
+const t = useTranslations(lang);
+const otherLang = getOtherLocale(lang);
+
+const pageTitle = title
+  ? `${title} — ${PROFILE.name}`
+  : `${PROFILE.name} — ${t.meta.titleSuffix}`;
+const pageDescription = description ?? t.meta.description;
+
+const currentPath = Astro.url.pathname;
+const altPath = switchUrl ?? (lang === 'es' ? '/en/' : '/');
+const canonicalUrl = Astro.site ? new URL(currentPath, Astro.site).toString() : undefined;
+const alternateUrl = Astro.site ? new URL(altPath, Astro.site).toString() : undefined;
+---
+
+<!doctype html>
+<html lang={lang} class="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" href="/favicon.ico" />
+    <meta name="generator" content={Astro.generator} />
+    <meta name="theme-color" content="#09090b" />
+
+    <title>{pageTitle}</title>
+    <meta name="description" content={pageDescription} />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={pageDescription} />
+    <meta property="og:locale" content={lang === 'es' ? 'es_ES' : 'en_US'} />
+
+    {canonicalUrl && <link rel="canonical" href={canonicalUrl} />}
+    {canonicalUrl && <link rel="alternate" hreflang={lang} href={canonicalUrl} />}
+    {alternateUrl && <link rel="alternate" hreflang={otherLang} href={alternateUrl} />}
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body class="bg-bg text-zinc-100 antialiased selection:bg-emerald-500/25 selection:text-emerald-100">
+    <a
+      href="#main-content"
+      class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:rounded-md focus:bg-zinc-900 focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-emerald-400 focus:ring-2 focus:ring-emerald-400"
+    >
+      {t.nav.skipToContent}
+    </a>
+
+    <div class="relative min-h-screen flex flex-col">
+      <div
+        aria-hidden="true"
+        class="pointer-events-none fixed inset-0 -z-10 bg-tech-grid [mask-image:radial-gradient(ellipse_70%_50%_at_50%_0%,#000_40%,transparent_100%)]"
+      ></div>
+      <div
+        aria-hidden="true"
+        class="pointer-events-none fixed inset-0 -z-10 bg-radial-glow"
+      ></div>
+
+      <slot />
+    </div>
+  </body>
+</html>

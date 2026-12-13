@@ -1,0 +1,55 @@
+---
+import { getCollection } from 'astro:content';
+import { getProjectUrl, useTranslations, type Locale } from '../i18n/ui';
+import ProjectsGrid, { type ProjectCardItem } from './ProjectsGrid';
+import SectionHeader from './SectionHeader.astro';
+
+interface Props {
+  lang: Locale;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+
+const entries = await getCollection('projects', ({ data }) => data.lang === lang);
+const projects: ProjectCardItem[] = entries
+  .sort((a, b) => a.data.order - b.data.order)
+  .map((entry) => ({
+    slug: entry.data.projectSlug,
+    href: getProjectUrl(lang, entry.data.projectSlug),
+    title: entry.data.title,
+    summary: entry.data.summary,
+    category: entry.data.category,
+    year: entry.data.year,
+    featured: entry.data.featured,
+    status: entry.data.status,
+    metrics: entry.data.metrics,
+    stack: entry.data.stack,
+    repoUrl: entry.data.repoUrl,
+    demoUrl: entry.data.demoUrl,
+  }));
+---
+
+<section id="projects" class="scroll-mt-20 border-t border-white/[0.06] py-20">
+  <div class="mx-auto max-w-5xl px-6">
+    <SectionHeader
+      index={t.projects.index}
+      label={t.projects.label}
+      title={t.projects.title}
+      subtitle={t.projects.subtitle}
+    />
+
+    <ProjectsGrid
+      client:load
+      projects={projects}
+      labels={{
+        filters: t.projects.filters,
+        viewCaseStudy: t.projects.viewCaseStudy,
+        liveDemo: t.projects.liveDemo,
+        sourceCode: t.projects.sourceCode,
+        empty: t.projects.empty,
+        statusLabels: t.projects.statusLabels,
+      }}
+    />
+  </div>
+</section>

@@ -1,0 +1,87 @@
+---
+import { PROFILE, pickText } from '../data/profile';
+import { useTranslations, type Locale } from '../i18n/ui';
+import SectionHeader from './SectionHeader.astro';
+
+interface Props {
+  lang: Locale;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+---
+
+<section id="experience" class="scroll-mt-20 border-t border-white/[0.06] py-20">
+  <div class="mx-auto max-w-5xl px-6">
+    <SectionHeader
+      index={t.experience.index}
+      label={t.experience.label}
+      title={t.experience.title}
+      subtitle={t.experience.subtitle}
+    />
+
+    <div class="relative space-y-10 before:absolute before:top-2 before:bottom-2 before:left-[7px] before:w-px before:bg-white/[0.08] md:before:hidden">
+      {PROFILE.experience.map((item) => (
+        <article class="relative grid gap-4 pl-7 md:grid-cols-12 md:gap-8 md:pl-0">
+          <span
+            aria-hidden="true"
+            class="absolute top-2 left-0 h-3.5 w-3.5 rounded-full border-2 border-emerald-400 bg-zinc-950 md:hidden"
+          ></span>
+
+          <div class="md:col-span-4">
+            <p class="font-mono text-xs font-medium text-emerald-400">
+              {pickText(item.period, lang)}
+            </p>
+            <p class="mt-1 font-mono text-xs text-zinc-500">
+              {pickText(item.location, lang)}
+            </p>
+          </div>
+
+          <div class="rounded-xl border border-white/[0.07] bg-zinc-900/35 p-6 md:col-span-8">
+            <div class="flex flex-wrap items-baseline justify-between gap-2">
+              <h3 class="text-base font-semibold text-zinc-100 sm:text-lg">
+                {pickText(item.role, lang)}
+              </h3>
+              {item.companyUrl ? (
+                <a
+                  href={item.companyUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="inline-flex items-center gap-1 font-mono text-xs text-zinc-300 transition-colors hover:text-emerald-400"
+                >
+                  <span>@ {item.company}</span>
+                  <svg class="h-3 w-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M7 17 17 7M7 7h10v10" />
+                  </svg>
+                </a>
+              ) : (
+                <span class="font-mono text-xs text-zinc-400">@ {item.company}</span>
+              )}
+            </div>
+
+            <p class="mt-3 text-sm leading-relaxed text-zinc-400">
+              {pickText(item.summary, lang)}
+            </p>
+
+            <ul class="mt-4 space-y-2">
+              {item.highlights[lang].map((bullet) => (
+                <li class="flex items-start gap-2.5 text-sm leading-relaxed text-zinc-300">
+                  <span class="mt-2 h-1 w-1 shrink-0 rounded-full bg-emerald-400"></span>
+                  <span>{bullet}</span>
+                </li>
+              ))}
+            </ul>
+
+            <ul class="mt-5 flex flex-wrap gap-1.5 border-t border-white/[0.06] pt-4">
+              {item.stack.map((tech) => (
+                <li class="rounded-md border border-white/[0.07] bg-zinc-950/70 px-2.5 py-1 font-mono text-[11px] text-zinc-300">
+                  {tech}
+                </li>
+              ))}
+            </ul>
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>

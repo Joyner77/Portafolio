@@ -1,0 +1,31 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Navbar from './Navbar.astro';
+import HeroSection from './HeroSection.astro';
+import AboutSection from './AboutSection.astro';
+import ProjectsSection from './ProjectsSection.astro';
+import ExperienceSection from './ExperienceSection.astro';
+import StackSection from './StackSection.astro';
+import ContactSection from './ContactSection.astro';
+import Footer from './Footer.astro';
+import type { Locale } from '../i18n/ui';
+
+interface Props {
+  lang: Locale;
+}
+
+const { lang } = Astro.props;
+---
+
+<Layout lang={lang}>
+  <Navbar lang={lang} isHome={true} />
+  <main id="main-content" class="flex-1">
+    <HeroSection lang={lang} />
+    <AboutSection lang={lang} />
+    <ProjectsSection lang={lang} />
+    <ExperienceSection lang={lang} />
+    <StackSection lang={lang} />
+    <ContactSection lang={lang} />
+  </main>
+  <Footer lang={lang} />
+</Layout>
