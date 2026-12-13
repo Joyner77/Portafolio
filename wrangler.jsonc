@@ -2,6 +2,10 @@
   "$schema": "./node_modules/wrangler/config-schema.json",
   "name": "portafolio",
   "compatibility_date": "2026-12-12",
+  "routes": [
+    { "pattern": "joynercastellanos.tech", "custom_domain": true },
+    { "pattern": "www.joynercastellanos.tech", "custom_domain": true }
+  ],
   "assets": {
     "directory": "./dist",
     "html_handling": "auto-trailing-slash",

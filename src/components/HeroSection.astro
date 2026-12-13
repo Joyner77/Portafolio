@@ -13,16 +13,6 @@ const t = useTranslations(lang);
 <section class="relative pt-20 pb-16 sm:pt-28 sm:pb-24">
   <div class="mx-auto max-w-5xl px-6">
     <div class="max-w-3xl">
-      {PROFILE.availability.isAvailable && (
-        <div class="mb-6 inline-flex items-center gap-2.5 rounded-full border border-emerald-500/20 bg-emerald-500/10 px-3.5 py-1.5 text-xs font-medium text-emerald-300">
-          <span class="relative flex h-2 w-2">
-            <span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75"></span>
-            <span class="relative inline-flex h-2 w-2 rounded-full bg-emerald-400"></span>
-          </span>
-          <span>{pickText(PROFILE.availability.label, lang)}</span>
-        </div>
-      )}
-
       <p class="mb-3 font-mono text-sm text-zinc-400">
         {pickText(PROFILE.hero.role, lang)}
       </p>

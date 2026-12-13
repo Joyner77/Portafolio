@@ -44,15 +44,6 @@ export const PROFILE = {
   email: 'hola@tudominio.com',
   cvUrl: '', // Ejemplo: '/cv.pdf' (coloca el archivo en public/cv.pdf y se mostrará el botón)
 
-  // Estado de disponibilidad
-  availability: {
-    isAvailable: true,
-    label: {
-      es: 'Disponible para nuevos proyectos',
-      en: 'Available for new projects',
-    },
-  },
-
   // Hero principal
   hero: {
     role: {
