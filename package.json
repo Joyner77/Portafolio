@@ -9,6 +9,9 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
+    "preview:worker": "astro build && wrangler dev",
+    "deploy": "astro build && wrangler deploy",
+    "cf:check": "astro build && wrangler deploy --dry-run",
     "astro": "astro"
   },
   "dependencies": {
@@ -22,6 +25,10 @@
     "tailwindcss": "^4.3.3"
   },
   "allowScripts": {
-    "esbuild": true
+    "esbuild": true,
+    "workerd": true
+  },
+  "devDependencies": {
+    "wrangler": "^4.173.1"
   }
 }

@@ -38,9 +38,9 @@ export interface SocialLink {
  */
 export const PROFILE = {
   // Identidad básica
-  name: 'Tu Nombre',
-  monogram: 'TN',
-  handle: '@tunombre',
+  name: 'Joyner Castellanos',
+  monogram: 'JC',
+  handle: '@joyner77',
   email: 'hola@tudominio.com',
   cvUrl: '', // Ejemplo: '/cv.pdf' (coloca el archivo en public/cv.pdf y se mostrará el botón)
 
@@ -210,7 +210,7 @@ export const PROFILE = {
     {
       id: 'github',
       label: 'GitHub',
-      handle: 'github.com/tu-usuario',
+      handle: 'github.com/Joyner77',
       url: 'https://github.com/',
     },
     {
