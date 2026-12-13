@@ -92,7 +92,10 @@ export const PROFILE = {
   experience: [
     {
       period: { es: '2024 — Presente', en: '2024 — Present' },
-      role: { es: 'Senior Frontend / Full-Stack Developer', en: 'Senior Frontend / Full-Stack Developer' },
+      role: {
+        es: 'Senior Frontend / Full-Stack Developer',
+        en: 'Senior Frontend / Full-Stack Developer',
+      },
       company: 'Acme Tech Studio',
       companyUrl: 'https://example.com',
       location: { es: 'Remoto', en: 'Remote' },

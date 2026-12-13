@@ -32,9 +32,7 @@ const t = useTranslations(lang);
             <p class="font-mono text-xs font-medium text-emerald-400">
               {pickText(item.period, lang)}
             </p>
-            <p class="mt-1 font-mono text-xs text-zinc-500">
-              {pickText(item.location, lang)}
-            </p>
+            <p class="mt-1 font-mono text-xs text-zinc-500">{pickText(item.location, lang)}</p>
           </div>
 
           <div class="rounded-xl border border-white/[0.07] bg-zinc-900/35 p-6 md:col-span-8">
@@ -50,7 +48,13 @@ const t = useTranslations(lang);
                   class="inline-flex items-center gap-1 font-mono text-xs text-zinc-300 transition-colors hover:text-emerald-400"
                 >
                   <span>@ {item.company}</span>
-                  <svg class="h-3 w-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <svg
+                    class="h-3 w-3"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                  >
                     <path stroke-linecap="round" stroke-linejoin="round" d="M7 17 17 7M7 7h10v10" />
                   </svg>
                 </a>
@@ -59,9 +63,7 @@ const t = useTranslations(lang);
               )}
             </div>
 
-            <p class="mt-3 text-sm leading-relaxed text-zinc-400">
-              {pickText(item.summary, lang)}
-            </p>
+            <p class="mt-3 text-sm leading-relaxed text-zinc-400">{pickText(item.summary, lang)}</p>
 
             <ul class="mt-4 space-y-2">
               {item.highlights[lang].map((bullet) => (

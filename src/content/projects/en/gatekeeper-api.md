@@ -4,11 +4,11 @@ projectSlug: gatekeeper-api
 title: Gatekeeper Auth & Rate Limiter
 summary: Lightweight JWT authentication service with refresh-token rotation and distributed rate limiting for microservices.
 category: backend
-year: "2025"
+year: '2025'
 featured: false
 order: 3
 status: production
-metrics: "99.98% production uptime"
+metrics: '99.98% production uptime'
 stack:
   - TypeScript
   - Fastify

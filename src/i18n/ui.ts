@@ -15,6 +15,7 @@ export const ui = {
         'Portafolio de desarrollo de software: proyectos, arquitectura web, experiencia y stack tecnológico.',
     },
     nav: {
+      home: 'Inicio',
       about: 'Sobre mí',
       projects: 'Proyectos',
       experience: 'Experiencia',
@@ -100,6 +101,7 @@ export const ui = {
         'Software engineering portfolio: featured projects, web architecture, experience, and technical stack.',
     },
     nav: {
+      home: 'Home',
       about: 'About',
       projects: 'Projects',
       experience: 'Experience',

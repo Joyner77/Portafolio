@@ -14,9 +14,7 @@ const { lang, title, description, switchUrl } = Astro.props;
 const t = useTranslations(lang);
 const otherLang = getOtherLocale(lang);
 
-const pageTitle = title
-  ? `${title} — ${PROFILE.name}`
-  : `${PROFILE.name} — ${t.meta.titleSuffix}`;
+const pageTitle = title ? `${title} — ${PROFILE.name}` : `${PROFILE.name} — ${t.meta.titleSuffix}`;
 const pageDescription = description ?? t.meta.description;
 
 const currentPath = Astro.url.pathname;
@@ -67,10 +65,7 @@ const alternateUrl = Astro.site ? new URL(altPath, Astro.site).toString() : unde
         aria-hidden="true"
         class="pointer-events-none fixed inset-0 -z-10 bg-tech-grid [mask-image:radial-gradient(ellipse_70%_50%_at_50%_0%,#000_40%,transparent_100%)]"
       ></div>
-      <div
-        aria-hidden="true"
-        class="pointer-events-none fixed inset-0 -z-10 bg-radial-glow"
-      ></div>
+      <div aria-hidden="true" class="pointer-events-none fixed inset-0 -z-10 bg-radial-glow"></div>
 
       <slot />
     </div>

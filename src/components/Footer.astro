@@ -20,16 +20,20 @@ const currentYear = new Date().getFullYear();
       <p class="text-zinc-400">
         © {currentYear} {PROFILE.name}. {t.footer.rights}
       </p>
-      <p class="font-mono text-[11px] text-zinc-600">
-        {t.footer.builtWith}
-      </p>
+      <p class="font-mono text-[11px] text-zinc-600">{t.footer.builtWith}</p>
     </div>
 
     <a
       href={targetSwitchUrl}
       class="inline-flex items-center gap-1.5 rounded-md border border-white/[0.08] bg-zinc-900/50 px-3 py-1.5 font-mono text-xs text-zinc-400 transition-colors hover:border-white/20 hover:text-zinc-100"
     >
-      <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <svg
+        class="h-3.5 w-3.5"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+      >
         <circle cx="12" cy="12" r="10" />
         <path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
       </svg>

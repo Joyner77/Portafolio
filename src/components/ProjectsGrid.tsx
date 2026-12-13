@@ -55,17 +55,11 @@ export default function ProjectsGrid({ projects, labels }: ProjectsGridProps) {
       : projects.filter((project) => project.category === activeCategory);
 
   const countFor = (cat: 'all' | ProjectCategory) =>
-    cat === 'all'
-      ? projects.length
-      : projects.filter((p) => p.category === cat).length;
+    cat === 'all' ? projects.length : projects.filter((p) => p.category === cat).length;
 
   return (
     <div>
-      <div
-        role="tablist"
-        aria-label="Project categories"
-        className="mb-8 flex flex-wrap gap-2"
-      >
+      <div role="tablist" aria-label="Project categories" className="mb-8 flex flex-wrap gap-2">
         {CATEGORIES.map((category) => {
           const count = countFor(category);
           if (category !== 'all' && count === 0) return null;
@@ -78,18 +72,14 @@ export default function ProjectsGrid({ projects, labels }: ProjectsGridProps) {
               role="tab"
               aria-selected={isActive}
               onClick={() => setActiveCategory(category)}
-              className={`inline-flex items-center gap-2 rounded-lg border px-3.5 py-1.5 font-mono text-xs transition-colors cursor-pointer ${
+              className={`inline-flex cursor-pointer items-center gap-2 rounded-lg border px-3.5 py-1.5 font-mono text-xs transition-colors ${
                 isActive
                   ? 'border-emerald-400/40 bg-emerald-500/10 text-emerald-300'
                   : 'border-white/[0.08] bg-zinc-900/50 text-zinc-400 hover:border-white/20 hover:text-zinc-200'
               }`}
             >
               <span>{labels.filters[category]}</span>
-              <span
-                className={`text-[11px] ${
-                  isActive ? 'text-emerald-400/80' : 'text-zinc-600'
-                }`}
-              >
+              <span className={`text-[11px] ${isActive ? 'text-emerald-400/80' : 'text-zinc-600'}`}>
                 {count}
               </span>
             </button>
@@ -110,13 +100,11 @@ export default function ProjectsGrid({ projects, labels }: ProjectsGridProps) {
             >
               <div>
                 <div className="mb-4 flex items-center justify-between gap-3">
-                  <span className="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-wider text-zinc-400">
+                  <span className="inline-flex items-center gap-2 font-mono text-[11px] tracking-wider text-zinc-400 uppercase">
                     <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
                     {labels.statusLabels[project.status]}
                   </span>
-                  <span className="font-mono text-xs text-zinc-500">
-                    {project.year}
-                  </span>
+                  <span className="font-mono text-xs text-zinc-500">{project.year}</span>
                 </div>
 
                 <h3 className="text-lg font-semibold tracking-tight text-zinc-100 transition-colors group-hover:text-emerald-300">
@@ -125,14 +113,10 @@ export default function ProjectsGrid({ projects, labels }: ProjectsGridProps) {
                   </a>
                 </h3>
 
-                <p className="mt-2.5 text-sm leading-relaxed text-zinc-400">
-                  {project.summary}
-                </p>
+                <p className="mt-2.5 text-sm leading-relaxed text-zinc-400">{project.summary}</p>
 
                 {project.metrics && (
-                  <p className="mt-3 font-mono text-xs text-emerald-400/90">
-                    ▸ {project.metrics}
-                  </p>
+                  <p className="mt-3 font-mono text-xs text-emerald-400/90">▸ {project.metrics}</p>
                 )}
               </div>
 

@@ -16,6 +16,7 @@ const targetSwitchUrl = switchUrl ?? getHomeUrl(otherLang);
 
 const anchorPrefix = isHome ? '' : homeUrl;
 const navLinks = [
+  { href: homeUrl, label: t.nav.home },
   { href: `${anchorPrefix}#about`, label: t.nav.about },
   { href: `${anchorPrefix}#projects`, label: t.nav.projects },
   { href: `${anchorPrefix}#experience`, label: t.nav.experience },
@@ -30,9 +31,7 @@ const navLinks = [
       href={homeUrl}
       class="group inline-flex items-center gap-2.5 text-sm font-semibold tracking-tight text-zinc-100 transition-colors hover:text-white"
     >
-      <span
-        class="flex h-8 w-8 items-center justify-center rounded-lg border border-white/10 bg-zinc-900 font-mono text-xs font-semibold text-emerald-400 transition-colors group-hover:border-emerald-400/40 group-hover:bg-emerald-500/10"
-      >
+      <span class="flex h-8 w-8 items-center justify-center rounded-lg border border-white/10 bg-zinc-900 font-mono text-xs font-semibold text-emerald-400 transition-colors group-hover:border-emerald-400/40 group-hover:bg-emerald-500/10">
         {PROFILE.monogram}
       </span>
       <span>{PROFILE.name}</span>
@@ -40,10 +39,7 @@ const navLinks = [
 
     <nav aria-label="Primary" class="hidden md:flex items-center gap-7">
       {navLinks.map((item) => (
-        <a
-          href={item.href}
-          class="text-sm text-zinc-400 transition-colors hover:text-zinc-100"
-        >
+        <a href={item.href} class="text-sm text-zinc-400 transition-colors hover:text-zinc-100">
           {item.label}
         </a>
       ))}

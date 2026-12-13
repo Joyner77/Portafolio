@@ -12,6 +12,8 @@
     "preview:worker": "astro build && wrangler dev",
     "deploy": "astro build && wrangler deploy",
     "cf:check": "astro build && wrangler deploy --dry-run",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
     "astro": "astro"
   },
   "dependencies": {
@@ -29,6 +31,9 @@
     "workerd": true
   },
   "devDependencies": {
+    "prettier": "^3.10.2",
+    "prettier-plugin-astro": "^1.1.2",
+    "prettier-plugin-tailwindcss": "^0.8.1",
     "wrangler": "^4.173.1"
   }
 }

@@ -4,11 +4,11 @@ projectSlug: envcheck-cli
 title: EnvCheck CLI
 summary: Herramienta de línea de comandos para validar variables de entorno contra esquemas Zod antes de compilar o desplegar.
 category: tools
-year: "2024"
+year: '2024'
 featured: false
 order: 4
 status: open-source
-metrics: "1.2k+ descargas mensuales"
+metrics: '1.2k+ descargas mensuales'
 stack:
   - TypeScript
   - Node.js

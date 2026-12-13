@@ -3,7 +3,13 @@ import { render, type CollectionEntry } from 'astro:content';
 import Layout from '../layouts/Layout.astro';
 import Navbar from './Navbar.astro';
 import Footer from './Footer.astro';
-import { getHomeUrl, getOtherLocale, getProjectUrl, useTranslations, type Locale } from '../i18n/ui';
+import {
+  getHomeUrl,
+  getOtherLocale,
+  getProjectUrl,
+  useTranslations,
+  type Locale,
+} from '../i18n/ui';
 
 interface Props {
   lang: Locale;
@@ -36,7 +42,13 @@ const projectsSectionUrl = `${getHomeUrl(lang)}#projects`;
         href={projectsSectionUrl}
         class="mb-8 inline-flex items-center gap-2 font-mono text-xs text-zinc-400 transition-colors hover:text-emerald-400"
       >
-        <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <svg
+          class="h-3.5 w-3.5"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+        >
           <path stroke-linecap="round" stroke-linejoin="round" d="M19 12H5m6 6-6-6 6-6" />
         </svg>
         <span>{t.projects.backToProjects}</span>
@@ -84,7 +96,13 @@ const projectsSectionUrl = `${getHomeUrl(lang)}#projects`;
                 class="inline-flex items-center gap-1.5 rounded-lg border border-white/10 bg-zinc-900/70 px-3.5 py-2 font-mono text-xs text-zinc-200 transition-colors hover:border-white/20 hover:text-white"
               >
                 <span>{t.projects.sourceCode}</span>
-                <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <svg
+                  class="h-3.5 w-3.5"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                >
                   <path stroke-linecap="round" stroke-linejoin="round" d="M7 17 17 7M7 7h10v10" />
                 </svg>
               </a>
@@ -97,7 +115,13 @@ const projectsSectionUrl = `${getHomeUrl(lang)}#projects`;
                 class="inline-flex items-center gap-1.5 rounded-lg bg-emerald-400 px-3.5 py-2 font-mono text-xs font-semibold text-zinc-950 transition-colors hover:bg-emerald-300"
               >
                 <span>{t.projects.liveDemo}</span>
-                <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <svg
+                  class="h-3.5 w-3.5"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                >
                   <path stroke-linecap="round" stroke-linejoin="round" d="M7 17 17 7M7 7h10v10" />
                 </svg>
               </a>

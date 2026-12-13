@@ -5,7 +5,9 @@ import ProjectDetailPage from '../../components/ProjectDetailPage.astro';
 export async function getStaticPaths() {
   const allProjects = await getCollection('projects');
   const esProjects = allProjects.filter((p) => p.data.lang === 'es');
-  const enSlugs = new Set(allProjects.filter((p) => p.data.lang === 'en').map((p) => p.data.projectSlug));
+  const enSlugs = new Set(
+    allProjects.filter((p) => p.data.lang === 'en').map((p) => p.data.projectSlug)
+  );
 
   return esProjects.map((project) => ({
     params: { slug: project.data.projectSlug },

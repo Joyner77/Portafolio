@@ -13,9 +13,7 @@ const t = useTranslations(lang);
 <section class="relative pt-20 pb-16 sm:pt-28 sm:pb-24">
   <div class="mx-auto max-w-5xl px-6">
     <div class="max-w-3xl">
-      <p class="mb-3 font-mono text-sm text-zinc-400">
-        {pickText(PROFILE.hero.role, lang)}
-      </p>
+      <p class="mb-3 font-mono text-sm text-zinc-400">{pickText(PROFILE.hero.role, lang)}</p>
 
       <h1 class="text-4xl font-semibold tracking-tight text-zinc-50 sm:text-5xl lg:text-[3.35rem] lg:leading-[1.1]">
         {pickText(PROFILE.hero.headline, lang)}
@@ -31,7 +29,13 @@ const t = useTranslations(lang);
           class="inline-flex items-center gap-2 rounded-lg bg-emerald-400 px-5 py-2.5 text-sm font-semibold text-zinc-950 transition-all hover:bg-emerald-300"
         >
           <span>{t.hero.ctaProjects}</span>
-          <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <svg
+            class="h-4 w-4"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+          >
             <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6 6 6-6 6" />
           </svg>
         </a>
@@ -51,8 +55,18 @@ const t = useTranslations(lang);
             class="inline-flex items-center gap-2 rounded-lg border border-white/10 px-4 py-2.5 font-mono text-xs font-medium text-zinc-300 transition-colors hover:border-white/20 hover:text-white"
           >
             <span>{t.hero.ctaCv}</span>
-            <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v12m0 0-4-4m4 4 4-4M4 20h16" />
+            <svg
+              class="h-3.5 w-3.5"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                d="M12 4v12m0 0-4-4m4 4 4-4M4 20h16"
+              />
             </svg>
           </a>
         )}

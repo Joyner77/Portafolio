@@ -4,11 +4,11 @@ projectSlug: kroma-design-system
 title: Kroma UI System
 summary: Accessible component library and design system featuring dark-mode tokens, keyboard navigation, and interactive documentation.
 category: frontend
-year: "2025"
+year: '2025'
 featured: true
 order: 2
 status: open-source
-metrics: "30+ accessible components"
+metrics: '30+ accessible components'
 stack:
   - TypeScript
   - React

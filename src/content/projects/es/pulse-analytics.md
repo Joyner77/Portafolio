@@ -4,11 +4,11 @@ projectSlug: pulse-analytics
 title: Pulse Analytics Platform
 summary: Panel de telemetría en tiempo real para monitorear métricas de producto, latencia de APIs y eventos de usuario con sub-50ms de actualización.
 category: fullstack
-year: "2026"
+year: '2026'
 featured: true
 order: 1
 status: production
-metrics: "< 45ms latencia de consulta"
+metrics: '< 45ms latencia de consulta'
 stack:
   - TypeScript
   - React
