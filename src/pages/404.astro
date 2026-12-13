@@ -2,32 +2,230 @@
 import Layout from '../layouts/Layout.astro';
 import Navbar from '../components/Navbar.astro';
 import Footer from '../components/Footer.astro';
+import { PROFILE } from '../data/profile';
+import { languages, ui } from '../i18n/ui';
+
+const es = ui.es;
+const en = ui.en;
 ---
 
 <Layout lang="es" title="404">
   <Navbar lang="es" isHome={false} />
   <main id="main-content" class="flex flex-1 items-center justify-center px-6 py-24">
     <div class="max-w-md text-center">
-      <p class="font-mono text-xs uppercase tracking-widest text-emerald-400">404 // Not Found</p>
-      <h1 class="mt-3 text-3xl font-semibold tracking-tight text-zinc-50">Página no encontrada</h1>
-      <p class="mt-3 text-sm leading-relaxed text-zinc-400">
-        La ruta que buscas no existe o fue movida. / The page you are looking for does not exist.
+      <p
+        id="not-found-eyebrow"
+        class="font-mono text-xs uppercase tracking-widest text-emerald-400"
+      >
+        {es.notFound.eyebrow}
       </p>
-      <div class="mt-7 flex items-center justify-center gap-3">
+      <h1 id="not-found-title" class="mt-3 text-3xl font-semibold tracking-tight text-zinc-50">
+        {es.notFound.title}
+      </h1>
+      <p id="not-found-desc" class="mt-3 text-sm leading-relaxed text-zinc-400">
+        {es.notFound.description}
+      </p>
+      <div class="mt-7 flex items-center justify-center">
         <a
+          id="not-found-cta"
           href="/"
-          class="rounded-lg bg-emerald-400 px-4 py-2 text-xs font-semibold text-zinc-950 transition-colors hover:bg-emerald-300"
+          class="rounded-lg bg-emerald-400 px-5 py-2.5 text-xs font-semibold text-zinc-950 transition-colors hover:bg-emerald-300"
         >
-          Inicio (ES)
-        </a>
-        <a
-          href="/en/"
-          class="rounded-lg border border-white/10 bg-zinc-900 px-4 py-2 text-xs font-medium text-zinc-200 transition-colors hover:border-white/20"
-        >
-          Home (EN)
+          {es.notFound.ctaHome}
         </a>
       </div>
     </div>
   </main>
   <Footer lang="es" />
 </Layout>
+
+<script
+  is:inline
+  define:vars={{
+    enNotFound: en.notFound,
+    enNav: en.nav,
+    enFooter: en.footer,
+    esLangLabel: languages.es,
+    profileName: PROFILE.name,
+  }}
+>
+  (function () {
+    const isEnglish =
+      /^\/en(\/|$)/.test(window.location.pathname) ||
+      new URLSearchParams(window.location.search).get('lang') === 'en';
+
+    if (!isEnglish) return;
+
+    document.documentElement.lang = 'en';
+    document.title = '404 — ' + profileName;
+
+    const eyebrow = document.getElementById('not-found-eyebrow');
+    const title = document.getElementById('not-found-title');
+    const desc = document.getElementById('not-found-desc');
+    const cta = document.getElementById('not-found-cta');
+
+    if (eyebrow) eyebrow.textContent = enNotFound.eyebrow;
+    if (title) title.textContent = enNotFound.title;
+    if (desc) desc.textContent = enNotFound.description;
+    if (cta) {
+      cta.textContent = enNotFound.ctaHome;
+      cta.setAttribute('href', '/en/');
+    }
+
+    const navLabels = [
+      enNav.home,
+      enNav.about,
+      enNav.projects,
+      enNav.experience,
+      enNav.stack,
+      enNav.contact,
+    ];
+    const navHrefs = [
+      '/en/',
+      '/en/#about',
+      '/en/#projects',
+      '/en/#experience',
+      '/en/#stack',
+      '/en/#contact',
+    ];
+
+    document.querySelectorAll('header nav[aria-label="Primary"] a').forEach(function (link, idx) {
+      if (navLabels[idx]) link.textContent = navLabels[idx];
+      if (navHrefs[idx]) link.setAttribute('href', navHrefs[idx]);
+    });
+
+    document.querySelectorAll('#mobile-nav a').forEach(function (link, idx) {
+      if (navLabels[idx]) link.textContent = navLabels[idx];
+      if (navHrefs[idx]) link.setAttribute('href', navHrefs[idx]);
+    });
+
+    const brandLink = document.querySelector('header a[href="/"]');
+    if (brandLink) brandLink.setAttribute('href', '/en/');
+
+    const switcher = document.querySelector('header [aria-label="Language switcher"]');
+    if (switcher) {
+      const links = switcher.querySelectorAll('a');
+      if (links[0] && links[1]) {
+        links[0].setAttribute('href', '/');
+        links[0].removeAttribute('aria-current');
+        links[0].className =
+          'rounded-md px-2 py-1 transition-colors text-zinc-400 hover:text-zinc-100';
+
+        links[1].setAttribute('href', '#');
+        links[1].setAttribute('aria-current', 'page');
+        links[1].className =
+          'rounded-md px-2 py-1 transition-colors bg-zinc-800 text-emerald-400 font-medium';
+      }
+    }
+
+    const footerParagraphs = document.querySelectorAll('footer p');
+    if (footerParagraphs[0]) {
+      footerParagraphs[0].textContent =
+        '© ' + new Date().getFullYear() + ' ' + profileName + '. ' + enFooter.rights;
+    }
+    if (footerParagraphs[1]) {
+      footerParagraphs[1].textContent = enFooter.builtWith;
+    }
+    const footerSwitch = document.querySelector('footer a');
+    if (footerSwitch) {
+      footerSwitch.setAttribute('href', '/');
+      const label = footerSwitch.querySelector('span');
+      if (label) label.textContent = esLangLabel;
+    }
+  })();
+</script>
+
+<script
+  is:inline
+  define:vars={{
+    enNotFound: en.notFound,
+    enNav: en.nav,
+    enFooter: en.footer,
+    esLangLabel: languages.es,
+    profileName: PROFILE.name,
+  }}
+>
+  (function () {
+    const isEnglish =
+      /^\/en(\/|$)/.test(window.location.pathname) ||
+      new URLSearchParams(window.location.search).get('lang') === 'en';
+
+    if (!isEnglish) return;
+
+    document.documentElement.lang = 'en';
+    document.title = '404 — ' + profileName;
+
+    const eyebrow = document.getElementById('not-found-eyebrow');
+    const title = document.getElementById('not-found-title');
+    const desc = document.getElementById('not-found-desc');
+    const cta = document.getElementById('not-found-cta');
+
+    if (eyebrow) eyebrow.textContent = enNotFound.eyebrow;
+    if (title) title.textContent = enNotFound.title;
+    if (desc) desc.textContent = enNotFound.description;
+    if (cta) {
+      cta.textContent = enNotFound.ctaHome;
+      cta.setAttribute('href', '/en/');
+    }
+
+    const navLabels = [
+      enNav.home,
+      enNav.about,
+      enNav.projects,
+      enNav.experience,
+      enNav.stack,
+      enNav.contact,
+    ];
+    const navHrefs = [
+      '/en/',
+      '/en/#about',
+      '/en/#projects',
+      '/en/#experience',
+      '/en/#stack',
+      '/en/#contact',
+    ];
+
+    document.querySelectorAll('header nav[aria-label="Primary"] a').forEach(function (link, idx) {
+      if (navLabels[idx]) link.textContent = navLabels[idx];
+      if (navHrefs[idx]) link.setAttribute('href', navHrefs[idx]);
+    });
+
+    document.querySelectorAll('#mobile-nav a').forEach(function (link, idx) {
+      if (navLabels[idx]) link.textContent = navLabels[idx];
+      if (navHrefs[idx]) link.setAttribute('href', navHrefs[idx]);
+    });
+
+    const brandLink = document.querySelector('header a[href="/"]');
+    if (brandLink) brandLink.setAttribute('href', '/en/');
+
+    const switcher = document.querySelector('header [aria-label="Language switcher"]');
+    if (switcher) {
+      const links = switcher.querySelectorAll('a');
+      if (links[0] && links[1]) {
+        links[0].setAttribute('href', '/');
+        links[0].removeAttribute('aria-current');
+        links[0].className = 'rounded-md px-2 py-1 transition-colors text-zinc-400 hover:text-zinc-100';
+
+        links[1].setAttribute('href', '#');
+        links[1].setAttribute('aria-current', 'page');
+        links[1].className =
+          'rounded-md px-2 py-1 transition-colors bg-zinc-800 text-emerald-400 font-medium';
+      }
+    }
+
+    const footerParagraphs = document.querySelectorAll('footer p');
+    if (footerParagraphs[0]) {
+      footerParagraphs[0].textContent =
+        '© ' + new Date().getFullYear() + ' ' + profileName + '. ' + enFooter.rights;
+    }
+    if (footerParagraphs[1]) {
+      footerParagraphs[1].textContent = enFooter.builtWith;
+    }
+    const footerSwitch = document.querySelector('footer a');
+    if (footerSwitch) {
+      footerSwitch.setAttribute('href', '/');
+      const label = footerSwitch.querySelector('span');
+      if (label) label.textContent = esLangLabel;
+    }
+  })();
+</script>

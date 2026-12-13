@@ -93,6 +93,12 @@ export const ui = {
       builtWith: 'Construido con Astro, React y Tailwind CSS.',
       rights: 'Todos los derechos reservados.',
     },
+    notFound: {
+      eyebrow: '404 // No encontrado',
+      title: 'Página no encontrada',
+      description: 'La ruta que buscas no existe o fue movida.',
+      ctaHome: 'Volver al inicio',
+    },
   },
   en: {
     meta: {
@@ -178,6 +184,12 @@ export const ui = {
     footer: {
       builtWith: 'Built with Astro, React & Tailwind CSS.',
       rights: 'All rights reserved.',
+    },
+    notFound: {
+      eyebrow: '404 // Not Found',
+      title: 'Page not found',
+      description: 'The page you are looking for does not exist or has been moved.',
+      ctaHome: 'Back to home',
     },
   },
 } as const;
