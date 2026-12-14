@@ -1,5 +1,6 @@
 ---
 import { PROFILE, pickText } from '../data/profile';
+import { getSkillIcon } from '../data/skillIcons';
 import { useTranslations, type Locale } from '../i18n/ui';
 import SectionHeader from './SectionHeader.astro';
 
@@ -20,20 +21,32 @@ const t = useTranslations(lang);
       subtitle={t.stack.subtitle}
     />
 
-    <div class="grid gap-5 sm:grid-cols-2">
-      {PROFILE.skillGroups.map((group, idx) => (
+    <div class="space-y-5">
+      {PROFILE.skillGroups.map((group) => (
         <div class="rounded-xl border border-white/[0.08] bg-zinc-900/45 p-6 transition-colors hover:border-white/15">
-          <div class="mb-2 flex items-center justify-between gap-2">
-            <h3 class="text-base font-semibold text-zinc-100">{pickText(group.title, lang)}</h3>
-            <span class="font-mono text-xs text-zinc-600">0{idx + 1}</span>
-          </div>
+          <h3 class="mb-2 text-base font-semibold text-zinc-100">{pickText(group.title, lang)}</h3>
           <p class="mb-5 text-sm text-zinc-400">{pickText(group.description, lang)}</p>
-          <ul class="flex flex-wrap gap-2">
-            {group.items.map((item) => (
-              <li class="rounded-md border border-white/[0.08] bg-zinc-950/80 px-3 py-1.5 font-mono text-xs text-zinc-200 transition-colors hover:border-emerald-400/30 hover:text-emerald-300">
-                {item}
-              </li>
-            ))}
+          <ul class="grid grid-cols-1 gap-2.5 min-[420px]:grid-cols-2 sm:grid-cols-3 md:grid-cols-4">
+            {group.items.map((item) => {
+              const icon = getSkillIcon(item);
+              return (
+                <li class="group/item flex items-center gap-2.5 rounded-lg border border-white/[0.08] bg-zinc-950/80 px-3 py-2 transition-colors hover:border-emerald-400/35 hover:bg-zinc-900/90">
+                  <span class="flex h-6 w-6 shrink-0 items-center justify-center rounded-md bg-white/[0.04] ring-1 ring-white/[0.06] transition-transform group-hover/item:scale-105">
+                    <svg
+                      aria-hidden="true"
+                      viewBox={icon.viewBox ?? '0 0 24 24'}
+                      class="h-3.5 w-3.5"
+                      fill={icon.color}
+                    >
+                      <path d={icon.path} />
+                    </svg>
+                  </span>
+                  <span class="truncate font-mono text-xs text-zinc-200 transition-colors group-hover/item:text-white">
+                    {item}
+                  </span>
+                </li>
+              );
+            })}
           </ul>
         </div>
       ))}

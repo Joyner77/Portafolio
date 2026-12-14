@@ -162,36 +162,53 @@ export const PROFILE = {
   // Sección Stack / Habilidades
   skillGroups: [
     {
-      title: { es: 'Frontend & UI', en: 'Frontend & UI' },
+      title: { es: 'Frontend', en: 'Frontend' },
       description: {
-        es: 'Interfaces rápidas, accesibles y con tipado estricto.',
-        en: 'Fast, accessible, and strictly typed user interfaces.',
+        es: 'Maquetación, estilos responsivos e interfaces interactivas.',
+        en: 'Markup, responsive styling, and interactive user interfaces.',
       },
-      items: ['TypeScript', 'React 19', 'Astro', 'Next.js', 'Tailwind CSS', 'HTML5 / CSS3'],
+      items: [
+        'HTML5',
+        'CSS3',
+        'JavaScript',
+        'TypeScript',
+        'React',
+        'Astro',
+        'Tailwind CSS',
+        'Bootstrap',
+      ],
     },
     {
-      title: { es: 'Backend & APIs', en: 'Backend & APIs' },
+      title: { es: 'Mobile', en: 'Mobile' },
       description: {
-        es: 'Servicios resilientes, autenticación y lógica de negocio limpia.',
-        en: 'Resilient services, authentication, and clean domain logic.',
+        es: 'Desarrollo de aplicaciones móviles multiplataforma.',
+        en: 'Cross-platform mobile application development.',
       },
-      items: ['Node.js', 'Express / Fastify', 'REST & GraphQL', 'Python', 'WebSockets', 'Zod'],
+      items: ['React Native', 'Expo'],
     },
     {
-      title: { es: 'Datos & Infraestructura', en: 'Data & Infrastructure' },
+      title: { es: 'Backend', en: 'Backend' },
       description: {
-        es: 'Persistencia confiable, contenedores y despliegue continuo.',
-        en: 'Reliable persistence, containers, and continuous deployment.',
+        es: 'APIs, lógica de servidor y servicios web.',
+        en: 'APIs, server-side logic, and web services.',
       },
-      items: ['PostgreSQL', 'MySQL', 'Redis', 'Docker', 'GitHub Actions', 'Linux / Nginx'],
+      items: ['PHP', 'Laravel', 'Node.js', 'Python'],
     },
     {
-      title: { es: 'Calidad & Flujo', en: 'Quality & Workflow' },
+      title: { es: 'Bases de Datos', en: 'Databases' },
       description: {
-        es: 'Pruebas, observabilidad y herramientas para entregar sin fricción.',
-        en: 'Testing, observability, and tooling for frictionless delivery.',
+        es: 'Modelado relacional y documental para persistencia de datos.',
+        en: 'Relational and document data modeling for reliable persistence.',
       },
-      items: ['Git', 'Vitest / Playwright', 'Figma', 'CI/CD', 'Web Performance', 'SEO Técnico'],
+      items: ['MySQL', 'PostgreSQL', 'MongoDB'],
+    },
+    {
+      title: { es: 'Herramientas', en: 'Tools & Workflow' },
+      description: {
+        es: 'Control de versiones, contenedores, pruebas de API y entorno.',
+        en: 'Version control, containers, API testing, and system environment.',
+      },
+      items: ['Git', 'GitHub', 'Docker', 'Postman', 'Linux', 'CI/CD'],
     },
   ] satisfies SkillGroup[],
 
